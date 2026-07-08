@@ -1,9 +1,9 @@
 project(
     'PENF',
     'fortran',
-    version: '1.2.3',
+    version: '1.2.1',
     default_options:[
-        'fortran_std=f2003',
+        'fortran_std=f2008',
     ]
 )
 
@@ -12,17 +12,6 @@ fc = meson.get_compiler('fortran')
 default_lib_type = get_option('default_library')
 if default_lib_type != 'static'
     add_project_arguments('-fPIC', language : 'fortran')
-endif
-
-r16_code = '''
-program r16p_support;
-     integer, parameter :: r16p = selected_real_kind(33, 4931);
-     if(r16p < 0) stop 1;
-end program r16p_support
-'''
-r16_result = fc.run(r16_code, name: 'r16 support')
-if r16_result.returncode() == 0
-    add_project_arguments('-D_R16P_SUPPORTED', language: 'fortran')
 endif
 
 ascii_code = '''
