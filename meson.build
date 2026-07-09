@@ -9,11 +9,6 @@ project(
 
 fc = meson.get_compiler('fortran')
 
-default_lib_type = get_option('default_library')
-if default_lib_type != 'static'
-    add_project_arguments('-fPIC', language : 'fortran')
-endif
-
 ascii_code = '''
 program ascii_support;
      integer, parameter :: ascii = selected_char_kind('ascii');

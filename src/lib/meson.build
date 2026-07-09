@@ -9,7 +9,7 @@ penf_srcs = [
 # penf_include_dir = include_directories('.')
 
 
-lib_penf = library(
+lib_penf = static_library(
     'penf',
     penf_srcs,
 )
